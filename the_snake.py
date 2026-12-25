@@ -38,6 +38,7 @@ pygame.display.set_caption('Змейка')
 # Настройка времени:
 clock = pygame.time.Clock()
 
+
 class GameObject:
     """Базовый класс игрового объекта."""
 
@@ -48,6 +49,7 @@ class GameObject:
     def draw(self):
         """Метод отрисовки объекта."""
         pass
+
 
 class Apple(GameObject):
     """Класс яблока."""
@@ -68,6 +70,7 @@ class Apple(GameObject):
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
+
 
 class Snake(GameObject):
     """Класс змейки."""
@@ -134,16 +137,14 @@ class Snake(GameObject):
             last_rect = pygame.Rect(self.last, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, BOARD_BACKGROUND_COLOR, last_rect)
 
+
 def handle_keys(game_object):
     """Функция обработки действий пользователя."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             raise SystemExit
-        elif event.type ==
-
-
-pygame.KEYDOWN:
+        elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_UP and game_object.direction != DOWN:
                 game_object.next_direction = UP
             elif event.key == pygame.K_DOWN and game_object.direction != UP:
@@ -152,6 +153,7 @@ pygame.KEYDOWN:
                 game_object.next_direction = LEFT
             elif event.key == pygame.K_RIGHT and game_object.direction != LEFT:
                 game_object.next_direction = RIGHT
+
 
 def main():
     """Главный игровой цикл."""
@@ -175,6 +177,7 @@ def main():
 
         pygame.display.flip()
         clock.tick(SPEED)
+
 
 if __name__ == '__main__':
     main()
